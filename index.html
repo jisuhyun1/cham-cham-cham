@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강아지와 함께하는 참참참</title>
+<meta name="claude:search" content="A cute mobile game of Cham-Cham-Cham (a Korean direction-guessing hand game). The player taps up, down, left, right or center to point a hand while a golden retriever puppy turns its face at random; if they match the player wins the round. First to 3 wins in a best-of-5. Warm cream and orange cartoon look with paw-print background.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="score" aria-label="이긴 현황">
+    <div class="score-box me">나 <b id="scoreMe">0</b></div>
+    <div class="mid">
+      <div id="roundInfo" class="round">1 / 5판</div>
+      <div id="record" class="record" aria-label="판별 결과"></div>
+    </div>
+    <div class="score-box cpu">강아지 <b id="scoreCpu">0</b></div>
+  </header>
+
+  <section class="stage" id="stage">
+    <img id="dog" class="dog" src="images/dog-center.webp" alt="골든리트리버 얼굴">
+    <div id="faceText" class="dir-text">강아지: ?</div>
+
+    <div class="hand-wrap">
+      <img id="hand" class="hand" src="images/hand-center.webp" alt="내 손">
+    </div>
+    <div id="handText" class="dir-text">나: 방향을 골라요</div>
+
+    <div id="message" class="message">버튼을 눌러 시작!</div>
+  </section>
+
+  <section class="pad" id="pad" aria-label="방향 버튼">
+    <button data-dir="up" class="b-up"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 3 L22 15 H15 V21 H9 V15 H2 Z"/></svg></i><span>위</span></button>
+    <button data-dir="left" class="b-left"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M3 12 L15 2 V9 H21 V15 H15 V22 Z"/></svg></i><span>왼쪽</span></button>
+    <button data-dir="center" class="b-center"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg></i><span>가만히</span></button>
+    <button data-dir="right" class="b-right"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M21 12 L9 2 V9 H3 V15 H9 V22 Z"/></svg></i><span>오른쪽</span></button>
+    <button data-dir="down" class="b-down"><i><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 21 L22 9 H15 V3 H9 V9 H2 Z"/></svg></i><span>아래</span></button>
+  </section>
+
+  <section class="overlay start" id="start">
+    <div class="start-stack">
+      <img class="s-dog" src="images/s-dog.webp" alt="골든리트리버 강아지">
+      <img class="s-sub" src="images/s-sub.webp" alt="강아지와 함께하는">
+      <img class="s-title" src="images/s-title.webp" alt="참참참!">
+      <button id="startBtn" aria-label="시작"><img src="images/s-btn.webp" alt="시작"></button>
+    </div>
+  </section>
+
+  <div class="overlay countdown hidden" id="countdown"><span id="countText">READY</span></div>
+
+  <section class="result hidden" id="result">
+    <div class="result-card" id="resultCard">
+      <h2 id="resultTitle"></h2>
+      <p id="resultDetail"></p>
+      <button id="restart">다시하기</button>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
