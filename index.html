@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>강아지와 함께하는 참참참</title>
 <meta name="claude:search" content="A cute mobile game of Cham-Cham-Cham (a Korean direction-guessing hand game). The player taps up, down, left, right or center to point a hand while a golden retriever puppy turns its face at random; if they match the player wins the round. The puppy keeps dodging with taunting speech bubbles; the game ends with a win the moment the directions match. Warm cream and orange cartoon look with paw-print background.">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <main class="app">
@@ -51,10 +51,14 @@
     <div class="result-card" id="resultCard">
       <h2 id="resultTitle"></h2>
       <p id="resultDetail"></p>
+      <div class="dog-wrap cry-wrap">
+        <div id="cryBubble" class="bubble"></div>
+        <img class="cry" src="images/dog-cry.webp" alt="울먹이는 강아지">
+      </div>
       <button id="restart">다시하기</button>
     </div>
   </section>
 </main>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

@@ -61,4 +61,9 @@ body{margin:0;font-family:system-ui,"Malgun Gothic",sans-serif;color:#5b3a1a;dis
 .result-card.win{border-color:#16a34a}.result-card.lose{border-color:#dc2626}
 .result-card h2{margin:0 0 8px;font-size:2rem}
 .result-card.win h2{color:#15803d}.result-card.lose h2{color:#b91c1c}
-#restart{margin-top:16px;width:100%;padding:16px;font-size:1.3rem;font-weight:800;flex-direction:row}
+#restart{margin-top:12px;width:100%;padding:16px;font-size:1.3rem;font-weight:800;flex-direction:row}
+
+.cry-wrap{margin-top:4px}
+.cry{display:block;margin:0 auto;height:min(19vh,170px);max-width:70%;object-fit:contain}
+.result-card h2{margin-bottom:4px}
+.result-card p{margin:0 0 4px}

@@ -13,6 +13,12 @@ const TAUNTS = [
   '헤헤, 못 잡지?', '한 번 더 해 봐~', '느리다 느려~', '쉿! 안 걸려~', '에헤헤~ 땡!'
 ];
 
+// 졌다고 시무룩해진 강아지가 승리 화면에서 하는 말
+const SAD = [
+  '또 하자ㅜ', '잘하네ㅠㅠ', '다시 한 번 더ㅠ!', '잡혔다ㅠㅠ', '한 판만 더 하자ㅜㅜ',
+  '너무 잘하잖아ㅠㅠ', '다시 도망갈래ㅠ!', '졌다ㅠㅠ 또 해줘~'
+];
+
 let tries = 0, over = false, busy = false, lastTaunt = -1;
 
 const $ = id => document.getElementById(id);
@@ -80,6 +86,9 @@ function finish() {
   $('resultCard').className = 'result-card win';
   $('resultTitle').textContent = '🏆 승리!';
   $('resultDetail').textContent = `강아지를 잡았어요! ${tries}번 만에 성공`;
+  const cb = $('cryBubble');
+  cb.textContent = SAD[Math.floor(Math.random() * SAD.length)];
+  cb.style.animation = 'none'; void cb.offsetWidth; cb.style.animation = '';
   $('result').classList.remove('hidden');
 }
 
