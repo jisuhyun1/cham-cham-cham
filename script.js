@@ -6,26 +6,34 @@ const DIRS = {
   center: {name: '가만히', img: 'images/dog-center.webp'}
 };
 const KEYS = Object.keys(DIRS);
-const TOTAL_ROUNDS = 3;
-const WIN_SCORE = 2; // 3판 2선
 
-let me = 0, cpu = 0, round = 1, over = false, busy = false, record = [];
+// 강아지가 피할 때마다 머리 위에 뜨는 말풍선
+const TAUNTS = [
+  '피했다!', '얏호~', '나 잡아 봐라~~', '메롱~', '여기야 여기~',
+  '헤헤, 못 잡지?', '한 번 더 해 봐~', '느리다 느려~', '쉿! 안 걸려~', '에헤헤~ 땡!'
+];
+
+let tries = 0, over = false, busy = false, lastTaunt = -1;
 
 const $ = id => document.getElementById(id);
 const buttons = document.querySelectorAll('#pad button');
 
 KEYS.forEach(k => { new Image().src = DIRS[k].img; new Image().src = `images/hand-${k}.webp`; }); // 미리 불러오기
 
-function render() {
-  $('scoreMe').textContent = me;
-  $('scoreCpu').textContent = cpu;
-  $('roundInfo').textContent = `${Math.min(round, TOTAL_ROUNDS)} / ${TOTAL_ROUNDS}판`;
-  $('record').innerHTML = Array.from({length: TOTAL_ROUNDS}, (_, i) =>
-    `<span class="${record[i] || ''}"></span>`).join('');
-}
+function render() { $('tries').textContent = tries; }
 
 function setHand(dir) { $('hand').src = `images/hand-${dir}.webp`; }
 function setDog(dir)  { $('dog').src = DIRS[dir].img; }
+
+function taunt() {
+  let i;
+  do { i = Math.floor(Math.random() * TAUNTS.length); } while (i === lastTaunt && TAUNTS.length > 1);
+  lastTaunt = i;
+  const b = $('bubble');
+  b.textContent = TAUNTS[i];
+  b.classList.remove('hidden');
+  b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; // 말풍선 애니메이션 다시 재생
+}
 
 function play(dir) {
   if (over || busy) return;
@@ -39,36 +47,39 @@ function play(dir) {
   $('handText').textContent = '나: ' + DIRS[dir].name;
   $('faceText').textContent = '강아지: ' + DIRS[face].name;
 
-  const won = dir === face;
-  won ? me++ : cpu++;
-  record.push(won ? 'o' : 'x');
-  $('stage').className = 'stage ' + (won ? 'win' : 'lose');
-  $('message').textContent = won ? '🎉 이겼다! (방향 일치)' : '😢 졌다... (방향 불일치)';
+  tries++;
   render();
 
-  setTimeout(() => {
-    if (me >= WIN_SCORE || cpu >= WIN_SCORE) finish();
-    else { round++; render(); next(); }
-  }, 1300);
+  if (dir === face) {                       // 방향 일치 → 사용자 승리, 바로 종료
+    $('stage').className = 'stage win';
+    $('message').textContent = '🎉 잡았다! (방향 일치)';
+    $('bubble').classList.add('hidden');
+    setTimeout(finish, 1100);
+  } else {                                  // 불일치 → 강아지가 피함
+    $('stage').className = 'stage lose';
+    $('message').textContent = '😢 피했다... (방향 불일치)';
+    taunt();
+    setTimeout(next, 1400);
+  }
 }
 
 function next() {
   busy = false;
   buttons.forEach(b => { b.disabled = false; b.classList.remove('selected'); });
   $('stage').className = 'stage';
+  $('bubble').classList.add('hidden');
   setDog('center');
   setHand('center');
   $('faceText').textContent = '강아지: ?';
   $('handText').textContent = '나: 방향을 골라요';
-  $('message').textContent = `${round}판: 방향을 골라요!`;
+  $('message').textContent = `${tries + 1}번째 도전: 방향을 골라요!`;
 }
 
 function finish() {
   over = true;
-  const won = me > cpu;
-  $('resultCard').className = 'result-card ' + (won ? 'win' : 'lose');
-  $('resultTitle').textContent = won ? '🏆 최종 승리!' : '💔 최종 패배';
-  $('resultDetail').textContent = `결과: 나 ${me} : ${cpu} 강아지`;
+  $('resultCard').className = 'result-card win';
+  $('resultTitle').textContent = '🏆 승리!';
+  $('resultDetail').textContent = `강아지를 잡았어요! ${tries}번 만에 성공`;
   $('result').classList.remove('hidden');
 }
 
@@ -92,12 +103,13 @@ function countdown() {
 }
 
 function reset() {
-  me = 0; cpu = 0; round = 1; over = false; record = [];
+  tries = 0; over = false; lastTaunt = -1;
   $('result').classList.add('hidden');
   $('start').classList.add('hidden');
   lock();
   render();
   $('stage').className = 'stage';
+  $('bubble').classList.add('hidden');
   setDog('center'); setHand('center');
   $('faceText').textContent = '강아지: ?';
   $('handText').textContent = '나: 방향을 골라요';

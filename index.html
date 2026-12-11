@@ -4,22 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>강아지와 함께하는 참참참</title>
-<meta name="claude:search" content="A cute mobile game of Cham-Cham-Cham (a Korean direction-guessing hand game). The player taps up, down, left, right or center to point a hand while a golden retriever puppy turns its face at random; if they match the player wins the round. First to 2 wins in a best-of-3. Warm cream and orange cartoon look with paw-print background.">
-<link rel="stylesheet" href="styles.css?v=3">
+<meta name="claude:search" content="A cute mobile game of Cham-Cham-Cham (a Korean direction-guessing hand game). The player taps up, down, left, right or center to point a hand while a golden retriever puppy turns its face at random; if they match the player wins the round. The puppy keeps dodging with taunting speech bubbles; the game ends with a win the moment the directions match. Warm cream and orange cartoon look with paw-print background.">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <main class="app">
-  <header class="score" aria-label="이긴 현황">
-    <div class="score-box me">나 <b id="scoreMe">0</b></div>
-    <div class="mid">
-      <div id="roundInfo" class="round">1 / 5판</div>
-      <div id="record" class="record" aria-label="판별 결과"></div>
-    </div>
-    <div class="score-box cpu">강아지 <b id="scoreCpu">0</b></div>
+  <header class="score" aria-label="도전 횟수">
+    <div class="tries">도전 <b id="tries">0</b>번째</div>
   </header>
 
   <section class="stage" id="stage">
-    <img id="dog" class="dog" src="images/dog-center.webp" alt="골든리트리버 얼굴">
+    <div class="dog-wrap">
+      <div id="bubble" class="bubble hidden" role="status"></div>
+      <img id="dog" class="dog" src="images/dog-center.webp" alt="골든리트리버 얼굴">
+    </div>
     <div id="faceText" class="dir-text">강아지: ?</div>
 
     <div class="hand-wrap">
@@ -57,6 +55,6 @@
     </div>
   </section>
 </main>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
