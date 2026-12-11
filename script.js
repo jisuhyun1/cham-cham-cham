@@ -6,8 +6,8 @@ const DIRS = {
   center: {name: '가만히', img: 'images/dog-center.webp'}
 };
 const KEYS = Object.keys(DIRS);
-const TOTAL_ROUNDS = 5;
-const WIN_SCORE = 3; // 5판 3선
+const TOTAL_ROUNDS = 3;
+const WIN_SCORE = 2; // 3판 2선
 
 let me = 0, cpu = 0, round = 1, over = false, busy = false, record = [];
 
